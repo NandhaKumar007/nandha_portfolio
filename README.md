@@ -6,7 +6,6 @@ A responsive portfolio for **Nandha Kumar V**, a Chennai-based full-stack develo
 
 - Responsive layout with light and dark themes
 - Smooth in-page navigation, animated section reveals, and count-up statistics
-- Toggle to turn portfolio animations on or off
 - Skills ticker with illustrated skill categories
 - Filterable project gallery with detailed case-study dialogs
 - Contact form validation with prefilled WhatsApp and email drafts
