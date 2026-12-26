@@ -1,0 +1,12 @@
+<div id="bar" [style.transform]="'scaleX(' + scroll.progress() + ')'"></div>
+<header><div class="wrap">
+  <a class="logo" href="#top">Nandha Kumar V</a>
+  <nav id="menu" aria-label="Main" [class.open]="open()">
+    @for (l of links; track l.id) {
+      <a [attr.href]="'#' + l.id" [class.on]="scroll.active() === l.id" (click)="open.set(false)">{{ l.label }}</a>
+    }
+  </nav>
+  <button id="burger" type="button" aria-label="Menu" aria-controls="menu" [attr.aria-expanded]="open()" (click)="open.set(!open())">☰</button>
+  <button id="theme" type="button" aria-label="Switch light or dark theme" (click)="toggleTheme()">◐</button>
+  <button id="motion" type="button" [attr.aria-label]="motion() ? 'Turn animations off' : 'Turn animations on'" [attr.aria-pressed]="motion()" [attr.title]="motion() ? 'Turn animations off' : 'Turn animations on'" (click)="toggleMotion()">{{ motion() ? '✦' : '◌' }}</button>
+</div></header>

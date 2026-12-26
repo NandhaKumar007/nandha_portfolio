@@ -1,0 +1,20 @@
+<div class="wrap hero">
+<div>
+<div class="open"><i></i>Open to freelance &amp; full-time roles</div>
+<h1 aria-label="I build web apps from screen to database.">
+    @for (word of words; track $index) {
+      <span class="w" aria-hidden="true"><span [style.animation-delay.ms]="$index * 70">{{ word }}</span></span>{{ ' ' }}
+    }
+  </h1>
+<p>I'm a full-stack developer in Chennai with 4+ years of experience. I've worked on 15+ projects, building reliable products with Angular, Node.js, and TypeScript—from polished interfaces to the APIs behind them.</p>
+<div class="cta"><a class="btn fill" href="#hire">Hire me for your project</a><a class="btn" href="#work">See my projects</a></div>
+</div>
+<div>
+<div class="stack" aria-label="How a request moves through an app I build">
+@for (l of layers; track l.title; let i = $index) {
+      <div class="layer" [class.hit]="step() >= 0 && flow[step()][0] === i"><b>{{ l.title }}</b><span>{{ l.tech }}</span></div>
+    }
+  </div>
+  <p id="log" aria-hidden="true">{{ step() < 0 ? 'Follow a payment through the stack' : flow[step()][1] }}</p>
+</div>
+</div>

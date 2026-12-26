@@ -1,0 +1,36 @@
+<section id="hire"><div class="wrap">
+<div class="hire" appReveal>
+<div class="info">
+<span class="eyebrow">LET'S WORK TOGETHER</span>
+<h2>Have an idea?<br>Let's make it real.</h2>
+<p>Share a little about what you're building. I work remotely from Chennai and am open to freelance projects and full-time opportunities.</p>
+<div class="row"><a [href]="'mailto:' + me.email"><span class="contact-icon" aria-hidden="true">✉</span>{{ me.email }}</a><button type="button" class="copy" (click)="copy(me.email)">Copy</button></div>
+<div class="row"><a [href]="'tel:' + me.phone"><span class="contact-icon" aria-hidden="true">☎</span>{{ me.phone }}</a><button type="button" class="copy" (click)="copy(me.phone)">Copy</button></div>
+<div class="row"><a [href]="me.linkedin" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">in</span>LinkedIn profile ↗</a></div>
+</div>
+<form (submit)="submit($event)" novalidate>
+<div class="form-grid">
+<label for="nm">Your name <span aria-hidden="true">*</span><input id="nm" name="name" autocomplete="name" placeholder="Jane Smith" required [value]="name()" (input)="name.set($any($event.target).value)"></label>
+<label for="em">Email address <span aria-hidden="true">*</span><input id="em" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required [value]="email()" (input)="email.set($any($event.target).value)"></label>
+</div>
+<label for="ty">What are you looking for? <span aria-hidden="true">*</span><select id="ty" name="project" (change)="need.set($any($event.target).value)">@for (o of options; track o) { <option [value]="o">{{ o }}</option> }</select></label>
+<label for="msg">Tell me about your project <span aria-hidden="true">*</span><textarea id="msg" name="message" rows="4" data-lenis-prevent placeholder="Share your goals, timeline, and any details that will help me understand the project." required [value]="details()" (input)="details.set($any($event.target).value)"></textarea></label>
+<button type="submit" class="btn fill prepare">Prepare my message <span aria-hidden="true">↗</span></button>
+@if (prepared()) {
+  <div class="contact-actions">
+    <a class="btn fill" target="_blank" rel="noopener" [href]="whatsapp()">Continue with WhatsApp</a>
+    <a class="btn" [href]="mail()">Open email draft</a>
+    <button type="button" class="btn" (click)="copy(message())">Copy message</button>
+  </div>
+  <p class="delivery-note">Your message will open in your selected app. Review it there and press Send to deliver it.</p>
+}
+@if (feedback(); as state) {
+  <p class="feedback" [class.success]="state.type === 'success'" [class.error]="state.type === 'error'" [attr.role]="state.type === 'error' ? 'alert' : 'status'" [attr.aria-live]="state.type === 'error' ? 'assertive' : 'polite'">
+    <span aria-hidden="true">{{ state.type === 'success' ? '✓' : '!' }}</span>{{ state.message }}
+  </p>
+}
+<p class="form-note">This form prepares a message for your email or WhatsApp app; it does not send anything automatically.</p>
+</form>
+</div>
+<footer><span>© 2026 Nandha Kumar V · Designed and built with care.</span><a href="#top">Back to top ↑</a></footer>
+</div></section>

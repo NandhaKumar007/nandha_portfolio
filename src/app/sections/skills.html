@@ -1,0 +1,44 @@
+<section id="skills">
+  <div class="wrap"><span class="eyebrow" appReveal>MY TOOLKIT</span><h2 appReveal>Skills &amp; expertise</h2><p class="lead" appReveal>The right tools for building thoughtful products, from the first screen to the database.</p></div>
+  <div class="rows" #stage>
+    @for (row of rows; track $index) {
+      <div class="row-s"><div class="track" [style.--c]="row.color" (pointerenter)="pause($index, $event)" (pointerleave)="paused = -1">
+        @for (copy of [0, 1]; track copy) {
+          @for (skill of row.skills; track skill) { <span [attr.aria-hidden]="copy ? true : null">{{ skill }}</span> }
+        }
+      </div></div>
+    }
+  </div>
+  <div class="wrap"><div class="skills">
+    @for (g of groups; track g.title) {
+      <div appReveal>
+        <div class="skill-card-top">
+          <span class="skill-art" aria-hidden="true">
+            @switch (g.title) {
+              @case ('Front-end') {
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="25" height="18" rx="3"/><path d="M10 27.5h12M16 22.5v5M7.5 8.5h17"/></svg>
+              }
+              @case ('Back-end') {
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 9-7 7 7 7m10-14 7 7-7 7M19 8 13 24"/></svg>
+              }
+              @case ('Databases') {
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 2.2 4.9 4 11 4s11-1.8 11-4V7M5 16c0 2.2 4.9 4 11 4s11-1.8 11-4"/></svg>
+              }
+              @case ('Cloud and real-time') {
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23h15a5.5 5.5 0 0 0 .5-11A8.5 8.5 0 0 0 8 10.5 6.3 6.3 0 0 0 9 23Z"/><path d="M12 19v-3m4 3v-6m4 6v-4"/></svg>
+              }
+              @case ('Integrations') {
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8m8-8v8M9 12h14v4a7 7 0 0 1-7 7v5m0-5a7 7 0 0 1-7-7v-4Z"/></svg>
+              }
+              @case ('Tools') {
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="25" height="22" rx="3"/><path d="M4 11h24m-16 6-3 3 3 3m5 0h5"/></svg>
+              }
+            }
+          </span>
+          <h4>{{ g.title }}</h4>
+        </div>
+        <p>{{ g.items }}</p>
+      </div>
+    }
+  </div></div>
+</section>

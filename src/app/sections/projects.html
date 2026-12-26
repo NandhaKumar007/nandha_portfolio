@@ -1,0 +1,44 @@
+<section id="work"><div class="wrap">
+  <h2 appReveal>Projects</h2>
+  <p class="lead" appReveal>I've worked on 15+ projects. Here are six selected projects, each with a short case study.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    @for (f of filters; track f.id) {
+      <button type="button" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">{{ f.label }}</button>
+    }
+    <span class="shown" role="status">{{ visible().length }} featured projects</span>
+  </div>
+  <div class="grid">
+    @for (p of visible(); track p.id) {
+      <article class="pj" appReveal [class.small]="p.size === 'small'" [class.wide]="p.size === 'wide' && filter() === 'all'"
+        [style.--c]="p.color" (pointermove)="spotlight($event)">
+        <div class="art">
+          @switch (p.id) {
+        @case ('rcm') { <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="10" y="12" width="70" height="42" rx="8"/><rect x="160" y="12" width="70" height="42" rx="8"/><rect x="10" y="86" width="70" height="42" rx="8"/><rect x="160" y="86" width="70" height="42" rx="8"/><circle class="f b" cx="120" cy="70" r="17"/><path class="d" d="M80 36L106 60M160 36L134 60M80 106L106 80M160 106L134 80"/></svg> }
+        @case ('sherif') { <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="30" y="12" width="180" height="116" rx="14"/><path class="f" d="M103 45l42 25-42 25z"/><circle class="f b" cx="190" cy="31" r="7"/><path class="d" d="M45 112H195"/></svg> }
+        @case ('store') { <svg viewBox="0 0 240 140" aria-hidden="true"><path d="M55 30h20l18 66h76l16-48H82"/><circle class="f" cx="103" cy="118" r="9"/><circle class="f" cx="160" cy="118" r="9"/><circle class="f b" cx="185" cy="28" r="11"/></svg> }
+        @case ('starda') { <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="45" y="20" width="110" height="90" rx="10"/><path d="M55 95l30-32 22 22 16-14 24 24"/><circle class="f" cx="125" cy="45" r="8"/><path class="d" d="M168 50h32v75h-75v-10"/></svg> }
+        @case ('banner') { <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="25" y="25" width="190" height="74" rx="10"/><path d="M42 50h70M42 68h45"/><circle cx="170" cy="62" r="20"/><circle class="f b" cx="90" cy="122" r="9"/><circle class="f b" style="animation-delay:.6s" cx="120" cy="122" r="9"/><circle class="f b" style="animation-delay:1.2s" cx="150" cy="122" r="9"/></svg> }
+        @case ('flycard') { <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="200" height="100" rx="14"/><circle cx="62" cy="55" r="15"/><path d="M42 98c3-28 37-28 40 0M100 52h36M100 70h28"/><path class="f" d="M160 45h14v14h-14zM180 45h14v14h-14zM160 65h14v14h-14zM184 69h10v10h-10zM172 83h12v12h-12z"/></svg> }
+          }
+        </div>
+        <div class="body">
+          <h3>{{ p.name }}</h3><p>{{ p.summary }}</p>
+          <div class="tags">@for (t of p.tags; track t) { <span>{{ t }}</span> }</div>
+          <button type="button" class="case" (click)="show(p.id)">Read case study</button>
+        </div>
+      </article>
+    }
+  </div>
+</div></section>
+
+<dialog #dialog aria-labelledby="dt" data-lenis-prevent (close)="scroll.lock(false)" (click)="backdrop($event)">
+  <button type="button" id="close" aria-label="Close" (click)="dialog.close()">✕</button>
+  @if (selected(); as c) {
+    <h3 id="dt">{{ c[0] }}</h3><p>{{ c[1] }}</p>
+    <h4>Overview</h4><p>{{ c[2] }}</p>
+    <h4>How it fits together</h4>
+    <div class="flow">@for (x of c[3]; track x; let last = $last) { <span>{{ x }}</span>@if (!last) { <i></i> } }</div>
+    <h4>What I did</h4><ul>@for (x of c[4]; track x) { <li>{{ x }}</li> }</ul>
+    <h4>Services and libraries</h4><ul>@for (x of c[5]; track x) { <li>{{ x }}</li> }</ul>
+  }
+</dialog>

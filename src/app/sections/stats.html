@@ -1,0 +1,7 @@
+<div class="wrap">
+  <div class="stats">
+    @for (s of stats; track s.label) {
+      <div appReveal><div class="num" [appCountUp]="s.value" [suffix]="s.suffix"></div><p>{{ s.label }}</p></div>
+    }
+  </div>
+</div>
