@@ -1,6 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { RevealDirective } from '../shared/reveal.directive';
-import { ScrollService, reducedMotion } from '../core/scroll.service';
+import { ScrollService } from '../core/scroll.service';
 import { SKILL_GROUPS, SKILL_ROWS } from '../data';
 
 @Component({
@@ -22,7 +22,6 @@ export class Skills {
     const scroll = inject(ScrollService);
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
-      if (reducedMotion()) return;
       const el = this.host().nativeElement;
       const tracks = Array.from(el.querySelectorAll<HTMLElement>('.track'));
       const offsets = tracks.map(() => 0);

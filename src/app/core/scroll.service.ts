@@ -1,8 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import Lenis from 'lenis';
 
-export const reducedMotion = () => document.documentElement.dataset['motion'] === 'off';
-
 /** One place for smooth scrolling and scroll state. */
 @Injectable({ providedIn: 'root' })
 export class ScrollService {
@@ -13,10 +11,8 @@ export class ScrollService {
   private lenis?: Lenis;
 
   start(): () => void {
-    if (!reducedMotion()) {
-      this.lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
-      this.lenis.on('scroll', (l: Lenis) => (this.velocity = l.velocity));
-    }
+    this.lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+    this.lenis.on('scroll', (l: Lenis) => (this.velocity = l.velocity));
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       this.progress.set(max > 0 ? scrollY / max : 0);

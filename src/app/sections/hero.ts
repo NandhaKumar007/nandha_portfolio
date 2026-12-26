@@ -1,5 +1,4 @@
 import { Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
-import { reducedMotion } from '../core/scroll.service';
 
 @Component({
   selector: 'app-hero',
@@ -22,7 +21,6 @@ export class Hero {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroy = inject(DestroyRef);
-    if (reducedMotion()) return;
     const parallax = () => {
       const stack = host.querySelector<HTMLElement>('.stack')?.parentElement;
       if (stack) stack.style.transform = innerWidth > 860 ? `translate3d(0,${Math.min(scrollY, innerHeight) * 0.12}px,0)` : '';

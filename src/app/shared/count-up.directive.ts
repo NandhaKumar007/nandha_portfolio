@@ -1,5 +1,4 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
-import { reducedMotion } from '../core/scroll.service';
 
 /** Counts from zero to the value when visible. */
 @Directive({ selector: '[appCountUp]' })
@@ -12,9 +11,7 @@ export class CountUpDirective {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
       const end = this.appCountUp();
-      const motionReduced = reducedMotion();
-      el.textContent = (motionReduced ? end : 0) + this.suffix();
-      if (motionReduced) return;
+      el.textContent = '0' + this.suffix();
       let frame = 0;
       const io = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;

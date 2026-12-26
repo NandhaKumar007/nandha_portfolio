@@ -14,14 +14,11 @@ html.lenis{scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.w>span{display:inline-block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{transform:translateY(110%)}}
 .rv{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),border-color .3s}
 .tl{position:relative;padding-left:28px}.tl::before,.tl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px;background:var(--line)}.tl::after{background:linear-gradient(var(--blue),var(--coral));transform-origin:top;transform:scaleY(var(--p,1))}
-:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
-
-
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:30}
 header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:22px;height:66px}.logo{font:700 20px 'Inter',sans-serif;text-decoration:none;margin-right:auto}
 nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;color:var(--soft)}nav a:hover,nav a.on{color:var(--blue)}
-#theme,#burger,#motion{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:17px}
+#theme,#burger{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:17px}
 #burger{display:none}
 @media(max-width:780px){#burger{display:block}header .wrap{gap:10px}nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px}nav.open{display:flex}nav a{padding:12px 0}}
 
@@ -103,9 +100,6 @@ dialog h3{font-size:2rem;margin-bottom:6px}dialog h4{margin:22px 0 8px;font-size
 footer{padding:36px 0;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:780px){.hire{grid-template-columns:1fr}}
 
-:root[data-motion=off] .rv{opacity:1;transform:none}
-:root[data-motion=off] .track{flex-wrap:wrap;width:auto}
-:root[data-motion=off] .track [aria-hidden]{display:none}
 .pj.wide{grid-column:1/-1}.shown{align-self:center;color:var(--soft);margin-left:8px}
 @media(max-width:860px){.pj.wide{grid-column:span 6}}
 
@@ -130,8 +124,8 @@ header .wrap{height:74px}
 .logo{font-size:19px;letter-spacing:-.01em;white-space:nowrap}
 nav{gap:26px}
 nav a{font-size:14px;transition:color .2s ease}
-#theme,#burger,#motion{transition:transform .2s ease,border-color .2s ease}
-#theme:hover,#burger:hover,#motion:hover{transform:translateY(-2px);border-color:var(--blue)}
+#theme,#burger{transition:transform .2s ease,border-color .2s ease}
+#theme:hover,#burger:hover{transform:translateY(-2px);border-color:var(--blue)}
 .hero{min-height:min(700px,calc(100svh - 74px));padding:82px 0 76px;gap:clamp(40px,8vw,100px)}
 .open{font-size:13px;background:color-mix(in srgb,var(--card) 82%,transparent);padding:8px 16px}
 h1{max-width:720px;font-size:clamp(3.25rem,7vw,6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 26px}
@@ -235,13 +229,6 @@ footer a:hover{color:var(--blue)}
   .hire .info .row a[href^="mailto:"]{font-size:12px;gap:6px;white-space:nowrap}
   .hire .info .row a[href^="mailto:"] .contact-icon{flex-basis:22px;width:22px;height:22px}
 }
-:root[data-motion=off] .feedback{animation:none}
-:root[data-motion=off] .skills>div,
-:root[data-motion=off] .steps li,
-:root[data-motion=off] .pj,
-:root[data-motion=off] .filters button,
-:root[data-motion=off] .btn{transition:none}
-
 /* Small, hover-triggered details keep the existing page interactions unchanged. */
 #bar{transition:transform .14s linear;box-shadow:0 0 12px color-mix(in srgb,var(--coral) 40%,transparent)}
 nav a{position:relative}
@@ -251,8 +238,6 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .logo:hover{color:var(--blue)}
 #theme:hover{transform:rotate(18deg)}
 #burger:hover{transform:rotate(-8deg)}
-#motion:hover{transform:rotate(12deg)}
-:root[data-motion=off] #motion{color:var(--coral);border-color:var(--coral)}
 .cta .btn::after{content:"↗";display:inline-block;margin-left:8px;transition:transform .22s ease}
 .cta .btn:hover::after{transform:translate(3px,-3px)}
 .prepare span{display:inline-block;transition:transform .22s ease}
@@ -266,5 +251,3 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .hire .info .row a:hover .contact-icon{transform:translateY(-2px) rotate(-8deg) scale(1.08);border-color:var(--coral)}
 @keyframes icon-pop{50%{transform:translateY(-3px) scale(1.14)}}
 .hire .info .row a:hover .contact-icon{animation:icon-pop .38s ease}
-:root[data-motion=off] nav a::after{transition:none}
-:root[data-motion=off] .hire .info .row a:hover .contact-icon{animation:none}
